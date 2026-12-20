@@ -1,5 +1,8 @@
 
-"""DeeVibe FastAPI backend: recommendations and local catalogue search."""
+"""
+DeeVibe FastAPI Backend
+Mood recommendations, music search and YouTube catalogue.
+"""
 
 import re
 from typing import Any
@@ -12,23 +15,29 @@ from pydantic import BaseModel, Field
 from backend.recommender import DeeVibeRecommender
 from backend.youtube_service import fetch_music
 
+
 app = FastAPI(
     title="DeeVibe API",
     description="Mood-based Hindi and Punjabi music discovery.",
     version="1.1.0",
 )
 
+
+# FRONTEND ACCESS PERMISSIONS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5500",
         "http://127.0.0.1:5500",
+        "https://deevibe-uuzq.onrender.com",
     ],
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
+
+# INITIALIZE RECOMMENDATION ENGINE
 recommender = DeeVibeRecommender()
 
 
@@ -78,6 +87,7 @@ def row_to_track(row: pd.Series) -> dict:
     }
 
 
+# HOME
 @app.get("/")
 def home():
     return {
@@ -87,6 +97,7 @@ def home():
     }
 
 
+# HEALTH CHECK
 @app.get("/health")
 def health():
     return {
@@ -96,6 +107,7 @@ def health():
     }
 
 
+# MOOD RECOMMENDATIONS
 @app.post("/recommend")
 def get_recommendations(request: RecommendationRequest):
     try:
@@ -110,6 +122,7 @@ def get_recommendations(request: RecommendationRequest):
         ) from error
 
 
+# MUSIC SEARCH
 @app.get("/search")
 def search_catalogue(
     q: str = Query(..., min_length=2, max_length=80),
@@ -186,6 +199,7 @@ def search_catalogue(
     }
 
 
+# YOUTUBE MUSIC
 @app.get("/music")
 def get_music():
     """Return the cached YouTube discovery catalogue."""
