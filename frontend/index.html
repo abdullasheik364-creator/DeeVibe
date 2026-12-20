@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="description" content="DeeVibe — a little music for whatever your soul is feeling." />
+
+  <title>DeeVibe — A little music for whatever your soul is feeling.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="page-shell" id="top">
+
+    <!-- HEADER -->
+    <header class="topbar">
+
+      <a class="brand" href="#top" aria-label="DeeVibe home">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span>DeeVibe</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#top">Discover</a>
+        <a class="nav-link" href="#music-search">Search</a>
+        <a class="nav-link" href="#mood-fusion">Mood fusion</a>
+        <a class="nav-link" href="#your-music">Your music</a>
+      </nav>
+
+      <div class="top-meta">
+        <span class="catalogue-label">
+          HINDI · PUNJABI · RAP
+        </span>
+        <span class="top-mark" aria-hidden="true">♫</span>
+      </div>
+
+    </header>
+
+
+    <main>
+
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+
+        <div class="hero-record-area" aria-hidden="true">
+
+          <div class="vinyl vinyl-back"></div>
+
+          <div class="vinyl vinyl-front">
+            <div class="vinyl-label">
+              <span>DEE<br>VIBE</span>
+            </div>
+          </div>
+
+          <span class="record-caption">
+            SIDE A · YOUR MOOD, YOUR MUSIC
+          </span>
+
+        </div>
+
+        <div class="hero-copy">
+
+          <p class="eyebrow">
+            A LITTLE MUSIC. A LITTLE COMFORT.
+          </p>
+
+          <h1 id="hero-title">
+            A little music for whatever your <em>soul</em> is feeling.
+          </h1>
+
+          <p class="hero-description">
+            Some feelings are hard to put into words.
+            Find a song that understands.
+          </p>
+
+          <div class="hero-actions">
+
+            <a class="button button-dark" href="#mood-fusion">
+              Find your sound
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <span class="hero-note">
+              Made for Hindi &amp; Punjabi music lovers.
+            </span>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- SEARCH -->
+      <section class="search-section"
+               id="music-search"
+               aria-labelledby="search-title">
+
+        <div class="search-heading">
+
+          <div>
+
+            <p class="eyebrow">
+              LOOKING FOR SOMEONE?
+            </p>
+
+            <h2 class="section-title" id="search-title">
+              Find your song.
+            </h2>
+
+            <p class="section-description">
+              Search the DeeVibe catalogue by song or artist.
+            </p>
+
+          </div>
+
+          <span class="step-note">
+            01 <span>—</span> SEARCH
+          </span>
+
+        </div>
+
+        <form class="search-form" id="searchForm" role="search">
+
+          <label class="search-input-wrap" for="searchInput">
+
+            <span class="search-icon" aria-hidden="true">⌕</span>
+
+            <input
+              id="searchInput"
+              name="q"
+              type="search"
+              minlength="2"
+              maxlength="80"
+              placeholder="Try Karan Aujla, DIVINE, Mahiya..."
+              autocomplete="off"
+            />
+
+          </label>
+
+          <button
+            class="button button-dark search-button"
+            id="searchButton"
+            type="submit"
+          >
+            Search <span aria-hidden="true">↗</span>
+          </button>
+
+          <button
+            class="clear-search"
+            id="clearSearchButton"
+            type="button"
+            hidden
+          >
+            Clear
+          </button>
+
+        </form>
+
+        <p class="search-hint">
+          Popular artists: Karan Aujla · DIVINE · Badshah · Anuv Jain
+        </p>
+
+        <p
+          class="search-status"
+          id="searchStatus"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+      </section>
+
+
+      <!-- MOOD FUSION -->
+      <section class="intro-row" id="mood-fusion">
+
+        <div>
+
+          <p class="eyebrow">
+            START WITH HOW YOU FEEL
+          </p>
+
+          <h2 class="section-title">
+            What’s on your mind?
+          </h2>
+
+          <p class="section-description">
+            Pick one feeling, or mix a few.
+            There’s no wrong combination.
+          </p>
+
+        </div>
+
+        <span class="step-note">
+          02 <span>—</span> MOOD FUSION
+        </span>
+
+      </section>
+
+
+      <!-- MOOD PRESETS -->
+      <section class="preset-row" aria-label="Mood combinations">
+
+        <button
+          class="preset-chip"
+          type="button"
+          data-preset="low,peaceful"
+        >
+          Low + Peaceful
+        </button>
+
+        <button
+          class="preset-chip"
+          type="button"
+          data-preset="energetic,motivated"
+        >
+          Energetic + Motivated
+        </button>
+
+        <button
+          class="preset-chip"
+          type="button"
+          data-preset="relaxed,romantic"
+        >
+          Relaxed + Romantic
+        </button>
+
+      </section>
+
+
+      <!-- INDIVIDUAL MOODS -->
+      <section
+        class="mood-grid"
+        id="moodGrid"
+        aria-label="Choose your moods"
+      >
+
+        <button class="mood-card" type="button"
+                data-mood="low" aria-pressed="false">
+          <span class="mood-dot dot-rose"></span>
+          Low
+        </button>
+
+        <button class="mood-card" type="button"
+                data-mood="peaceful" aria-pressed="false">
+          <span class="mood-dot dot-blue"></span>
+          Peaceful
+        </button>
+
+        <button class="mood-card" type="button"
+                data-mood="energetic" aria-pressed="false">
+          <span class="mood-dot dot-orange"></span>
+          Energetic
+        </button>
+
+        <button class="mood-card" type="button"
+                data-mood="motivated" aria-pressed="false">
+          <span class="mood-dot dot-gold"></span>
+          Motivated
+        </button>
+
+        <button class="mood-card" type="button"
+                data-mood="relaxed" aria-pressed="false">
+          <span class="mood-dot dot-sage"></span>
+          Relaxed
+        </button>
+
+        <button class="mood-card" type="button"
+                data-mood="romantic" aria-pressed="false">
+          <span class="mood-dot dot-pink"></span>
+          Romantic
+        </button>
+
+        <button class="mood-card" type="button"
+                data-mood="happy" aria-pressed="false">
+          <span class="mood-dot dot-yellow"></span>
+          Happy
+        </button>
+
+        <button class="mood-card" type="button"
+                data-mood="focused" aria-pressed="false">
+          <span class="mood-dot dot-slate"></span>
+          Focused
+        </button>
+
+        <button class="mood-card" type="button"
+                data-mood="sad" aria-pressed="false">
+          <span class="mood-dot dot-indigo"></span>
+          Sad
+        </button>
+
+        <button class="mood-card" type="button"
+                data-mood="hopeful" aria-pressed="false">
+          <span class="mood-dot dot-green"></span>
+          Hopeful
+        </button>
+
+      </section>
+
+
+      <!-- MOOD INTENSITY PANEL -->
+      <section
+        class="fusion-panel"
+        aria-labelledby="fusion-title"
+      >
+
+        <div class="fusion-heading">
+
+          <div>
+
+            <p class="eyebrow">
+              MAKE IT YOURS
+            </p>
+
+            <h2 id="fusion-title">
+              Mood fusion
+            </h2>
+
+            <p class="section-description">
+              Give each feeling its own place in the mix.
+            </p>
+
+          </div>
+
+          <div class="fusion-art" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+        </div>
+
+
+        <div id="intensityList" class="intensity-list">
+
+          <p class="empty-intensity">
+            Choose your moods above to adjust their intensity.
+          </p>
+
+        </div>
+
+
+        <div class="fusion-bottom">
+
+          <div class="fusion-summary">
+
+            <span class="summary-label">
+              YOUR MIX
+            </span>
+
+            <strong id="fusionText">
+              Waiting for your feelings
+            </strong>
+
+          </div>
+
+          <button
+            class="button button-dark generate-button"
+            id="recommendButton"
+            type="button"
+            disabled
+          >
+            Find my music
+            <span aria-hidden="true">↗</span>
+          </button>
+
+        </div>
+
+        <p
+          class="status-message"
+          id="statusMessage"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+      </section>
+
+
+      <!-- MUSIC RECOMMENDATIONS -->
+      <section
+        class="music-section"
+        id="your-music"
+        aria-labelledby="music-title"
+      >
+
+        <div class="music-header">
+
+          <div>
+
+            <p class="eyebrow" id="resultsEyebrow">
+              A SOUND THAT FEELS LIKE YOU
+            </p>
+
+            <h2 class="section-title" id="music-title">
+              Your music, your moment.
+            </h2>
+
+            <p
+              class="section-description"
+              id="resultDescription"
+            >
+              Search for a song or create a mood mix to see your music here.
+            </p>
+
+          </div>
+
+          <span class="result-count" id="resultCount">
+            — TRACKS
+          </span>
+
+        </div>
+
+
+        <div class="track-table-wrap">
+
+          <table class="track-table">
+
+            <thead>
+
+              <tr>
+                <th class="track-index">#</th>
+                <th>TRACK</th>
+                <th>ARTIST</th>
+                <th>LANGUAGE</th>
+                <th>STYLE</th>
+                <th class="match-heading">SCORE</th>
+                <th class="listen-heading">LISTEN</th>
+              </tr>
+
+            </thead>
+
+            <tbody id="songList">
+
+              <tr class="empty-track-row">
+
+                <td colspan="7">
+
+                  <div class="empty-state">
+
+                    <span class="empty-vinyl" aria-hidden="true">
+                      ♫
+                    </span>
+
+                    <strong>
+                      Your next favourite is waiting.
+                    </strong>
+
+                    <span>
+                      Search the catalogue or choose a mood combination above.
+                    </span>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <p class="score-note">
+          Recommendation scores are ranking indicators,
+          not probabilities of enjoying a song.
+        </p>
+
+      </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+      <a class="footer-brand" href="#top">
+        DeeVibe
+      </a>
+
+      <span>
+        A little music for whatever your soul is feeling.
+      </span>
+
+      <span class="footer-year">
+        MADE WITH MUSIC ♡
+      </span>
+
+    </footer>
+
+  </div>
+
+
+  <!-- FRONTEND JAVASCRIPT -->
+  <script src="app.js" defer></script>
+
+</body>
+</html>

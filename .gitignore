@@ -1,0 +1,27 @@
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Mac and editors
+.DS_Store
+.vscode/
+
+# Temporary files
+*.log
+.pytest_cache/
+.mypy_cache/
+
+# Raw DEAM dataset — retained locally
+data/deam/
+
+# Review backups
+data/music_review_backup.csv
+data/music_review_before_final_review.csv
