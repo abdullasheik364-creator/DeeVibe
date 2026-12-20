@@ -1,7 +1,7 @@
 
 """
 DeeVibe FastAPI Backend
-Mood recommendations, music search and YouTube catalogue.
+Recommendations, search and uptime monitoring.
 """
 
 import re
@@ -23,7 +23,7 @@ app = FastAPI(
 )
 
 
-# FRONTEND ACCESS PERMISSIONS
+# CORS CONFIGURATION
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -32,15 +32,16 @@ app.add_middleware(
         "https://deevibe-uuzq.onrender.com",
     ],
     allow_credentials=False,
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "HEAD"],
     allow_headers=["*"],
 )
 
 
-# INITIALIZE RECOMMENDATION ENGINE
+# INITIALIZE RECOMMENDER
 recommender = DeeVibeRecommender()
 
 
+# REQUEST MODEL
 class RecommendationRequest(BaseModel):
     moods: dict[str, float] = Field(
         ...,
@@ -49,6 +50,7 @@ class RecommendationRequest(BaseModel):
     top_n: int = Field(default=10, ge=1, le=20)
 
 
+# HELPER FUNCTIONS
 def safe_int(value: Any) -> int:
     try:
         if pd.isna(value):
@@ -59,9 +61,17 @@ def safe_int(value: Any) -> int:
 
 
 def row_to_track(row: pd.Series) -> dict:
-    priority_artist = str(row.get("priority_artist", "") or "").strip()
-    channel = str(row.get("channel_title", "") or "").strip()
-    video_id = str(row.get("video_id", "") or "").strip()
+    priority_artist = str(
+        row.get("priority_artist", "") or ""
+    ).strip()
+
+    channel = str(
+        row.get("channel_title", "") or ""
+    ).strip()
+
+    video_id = str(
+        row.get("video_id", "") or ""
+    ).strip()
 
     return {
         "song_id": video_id,
@@ -97,7 +107,7 @@ def home():
     }
 
 
-# HEALTH CHECK
+# HEALTH CHECK - GET
 @app.get("/health")
 def health():
     return {
@@ -105,9 +115,13 @@ def health():
         "catalogue_size": recommender.catalogue_size,
         "search": "available",
     }
-    @app.head("/health")
+
+
+# HEALTH CHECK - HEAD
+# Used by UptimeRobot for monitoring.
+@app.head("/health")
 def health_head():
-    return Response(status_code=200) 
+    return Response(status_code=200)
 
 
 # MOOD RECOMMENDATIONS
@@ -131,7 +145,7 @@ def search_catalogue(
     q: str = Query(..., min_length=2, max_length=80),
     limit: int = Query(default=30, ge=1, le=50),
 ):
-    """Search the complete eligible local music catalogue."""
+    """Search the eligible local music catalogue."""
 
     query = q.strip().casefold()
 
@@ -164,6 +178,7 @@ def search_catalogue(
     ].copy()
 
     if not matches.empty:
+
         matches["_artist_exact"] = (
             matches["priority_artist"]
             .str.casefold()
