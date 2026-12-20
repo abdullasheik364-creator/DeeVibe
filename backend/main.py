@@ -8,7 +8,7 @@ import re
 from typing import Any
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -105,6 +105,9 @@ def health():
         "catalogue_size": recommender.catalogue_size,
         "search": "available",
     }
+    @app.head("/health")
+def health_head():
+    return Response(status_code=200) 
 
 
 # MOOD RECOMMENDATIONS
